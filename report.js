@@ -11,7 +11,7 @@
   const kpiEl = document.getElementById('reportKpis');
   if (kpiEl) {
     const kpis = [
-      { label: 'รวมยอดเงิน GE6 ที่นับได้', val: `${fmtBaht(s.totalGe6Baht, true)} บาท`, sub: `โดเนท + ทบ ${fmtBaht(s.donatePlusBonusBaht, true)} + พรีบัตร ${fmtBaht(s.handshakePreorderBaht, true)}`, cls: '' },
+      { label: 'รวมยอดเงิน GE6 ที่นับได้', val: `${fmtBaht(s.totalGe6Baht, true)} บาท`, sub: `โดเนท ${fmtBaht(s.donateBaht, true)} + ทบ ${fmtBaht(s.cashBonusBaht, true)} + พรีบัตร ${fmtBaht(s.handshakePreorderBaht, true)}`, cls: '' },
       { label: 'ยอดเบิกจ่ายตามสเตทเมนต์ GE6', val: `${fmtBaht(rep.reconciliation.statementGe6Outflow, true)} บาท`, sub: 'ไม่รวมยอดโอนผิดงานรับปริญญา 370.00 บาท', cls: '' },
       { label: 'รวม Tokens ทั้งหมด (ยอดจริง)', val: `${fmtBaht(s.totalTokens, true)} Tokens`, sub: `ซื้อ ${fmtBaht(s.tokensPurchased)} + ทบ ${fmtBaht(s.tokensBonus)} + กองทุน ${fmtBaht(s.tokensFund)}`, cls: 'is-gold' },
       { label: 'ยอดคงเหลือสุทธิหลังปิดบัญชี', val: '0.00 บาท', sub: 'โอนคืนปิดบัญชีครบถ้วน ณ 28/11/2569', cls: 'is-ok' }
@@ -389,4 +389,49 @@
     window.addEventListener('scroll', updateJump, { passive: true });
     updateJump();
   }
+
+  /* ---- 9. Horizontal Scroll Visual Affordance ---- */
+  const chevLeft = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  const chevRight = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+  function attachScrollHints(el, variantClass) {
+    if (!el || !el.parentNode) return;
+    const shell = document.createElement('div');
+    shell.className = `scroll-hint-shell ${variantClass}`;
+    el.parentNode.insertBefore(shell, el);
+    shell.appendChild(el);
+
+    const leftEdge = document.createElement('span');
+    leftEdge.className = 'scroll-hint-edge is-left';
+    leftEdge.setAttribute('aria-hidden', 'true');
+    leftEdge.innerHTML = `<span class="scroll-hint-ic">${chevLeft}</span>`;
+
+    const rightEdge = document.createElement('span');
+    rightEdge.className = 'scroll-hint-edge is-right';
+    rightEdge.setAttribute('aria-hidden', 'true');
+    rightEdge.innerHTML = `<span class="scroll-hint-ic">${chevRight}</span>`;
+
+    shell.appendChild(leftEdge);
+    shell.appendChild(rightEdge);
+
+    const update = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const canScroll = maxScroll > 4;
+      shell.classList.toggle('can-left', canScroll && el.scrollLeft > 4);
+      shell.classList.toggle('can-right', canScroll && el.scrollLeft < maxScroll - 4);
+    };
+
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(update).observe(el);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(update);
+    }
+    update();
+  }
+
+  attachScrollHints(document.querySelector('.jump-bar'), 'is-jump');
+  attachScrollHints(document.querySelector('.ev-tablist'), 'is-tabs');
 })();
