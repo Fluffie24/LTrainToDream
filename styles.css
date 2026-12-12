@@ -495,24 +495,38 @@ section {
   max-width: 50ch;
 }
 
-.hero-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.hero-meta-chip {
+.hero-trust-bar {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 5px 13px;
+  padding: 6px 14px;
+  margin-top: 16px;
+  box-shadow: 0 4px 12px rgba(28, 16, 22, 0.04);
+  max-width: 100%;
+}
+
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--rose-deep);
+  white-space: nowrap;
+}
+
+.hero-trust-item.is-ok {
+  color: var(--ok);
+}
+
+.hero-trust-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+  flex-shrink: 0;
 }
 
 .hero-cta {
@@ -2510,11 +2524,9 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero {
-    padding: 0 0 24px;
-    min-height: calc(100svh - 62px);
-    position: relative;
-    display: flex;
-    align-items: flex-start;
+    padding: 0 0 22px;
+    min-height: auto;
+    display: block;
   }
 
   .hero-in {
@@ -2546,21 +2558,21 @@ details.note-item[open] > summary .note-chevron {
     box-shadow: none;
     padding: 0;
     transform: none;
-    background: linear-gradient(to bottom, transparent 55%, var(--bg) 85%);
+    background: linear-gradient(to bottom, transparent 58%, var(--bg) 92%);
   }
 
   .poster img {
     width: 100%;
-    height: 55svh;
-    min-height: 320px;
+    height: clamp(290px, 46svh, 420px);
+    min-height: 0;
     max-height: none;
     aspect-ratio: auto;
     object-fit: cover;
     object-position: top center;
     border-radius: 0;
     border: none;
-    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
 
   .poster figcaption {
@@ -2568,8 +2580,8 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero-left {
-    margin-top: -60px;
-    padding: 0 18px 14px;
+    margin-top: -38px;
+    padding: 0 16px 8px;
     position: relative;
     z-index: 4;
     width: 100%;
@@ -2577,33 +2589,37 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero h1 {
-    font-size: clamp(26px, 6.8vw, 38px);
-    margin: 0 0 8px;
-    text-shadow: 0 0 16px var(--bg), 0 0 24px var(--bg);
+    font-size: clamp(25px, 6.8vw, 35px);
+    line-height: 1.32;
+    margin: 0 0 6px;
+    text-shadow: 0 0 18px var(--bg), 0 0 28px var(--bg);
   }
 
   .hero-sub {
     margin-inline: auto;
-    font-size: 13.5px;
-    line-height: 1.65;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
-  .hero-meta-row {
-    justify-content: center;
-    margin-top: 10px;
-    gap: 6px;
+  .hero-sub-desktop {
+    display: none;
   }
 
-  .hero-meta-chip {
-    padding: 4px 10px;
+  .hero-trust-bar {
+    margin: 10px auto 0;
+    padding: 5px 12px;
+    gap: 8px;
+  }
+
+  .hero-trust-item {
     font-size: 11.5px;
   }
 
   .hero-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    max-width: 400px;
+    gap: 9px;
+    max-width: 390px;
     margin: 14px auto 0;
   }
 
@@ -2613,8 +2629,9 @@ details.note-item[open] > summary .note-chevron {
 
   .hero-cta .btn {
     width: 100%;
-    padding: 12px 12px;
-    border-radius: 16px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 14px;
     font-size: 13.5px;
   }
 
@@ -2738,6 +2755,17 @@ details.note-item[open] > summary .note-chevron {
 
   .note-body {
     padding: 0 16px 16px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-trust-bar {
+    gap: 6px;
+    padding: 5px 10px;
+  }
+
+  .hero-trust-item {
+    font-size: 11px;
   }
 }
 
