@@ -2541,6 +2541,7 @@ details.note-item[open] > summary .note-chevron {
     width: 100%;
     display: block;
     pointer-events: none;
+    margin-top: -30px;
   }
 
   .hero-right > a {
@@ -2580,7 +2581,7 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero-left {
-    margin-top: -38px;
+    margin-top: 6px;
     padding: 0 16px 8px;
     position: relative;
     z-index: 4;
