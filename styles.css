@@ -1570,7 +1570,12 @@ dialog.app-dialog::backdrop {
   margin-bottom: 10px;
 }
 
+#boardsModal .boards-filter-bar {
+  margin-bottom: 0;
+}
+
 .boards-list-wrap {
+  margin-top: 12px;
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -1578,6 +1583,7 @@ dialog.app-dialog::backdrop {
   flex: 1;
   min-height: 0;
 }
+
 
 .board-row {
   display: grid;
@@ -2532,12 +2538,18 @@ details.note-item[open]>summary .note-chevron {
   box-shadow: var(--shadow-sm);
 }
 
+.inline-boards-card .boards-mode-tabs {
+  margin-top: 0;
+}
+
 .inline-boards-scroll {
+  margin-top: 14px;
   max-height: 440px;
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 16px;
 }
+
 
 /* Google Drive folder grid */
 .drive-grid {
