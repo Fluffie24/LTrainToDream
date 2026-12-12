@@ -436,9 +436,11 @@ section {
   .btn:hover {
     transform: translateY(-2px);
   }
+
   .btn-primary:hover {
     box-shadow: 0 12px 26px rgba(28, 16, 22, 0.22);
   }
+
   .btn-line:hover {
     box-shadow: 0 12px 26px rgba(28, 16, 22, 0.2);
   }
@@ -821,7 +823,7 @@ section {
   padding: 4px 8px;
 }
 
-.verify-item + .verify-item {
+.verify-item+.verify-item {
   border-left: 1px solid var(--line);
   padding-left: 18px;
 }
@@ -2048,7 +2050,7 @@ details.note-item {
   overflow: hidden;
 }
 
-details.note-item > summary {
+details.note-item>summary {
   list-style: none;
   display: flex;
   align-items: center;
@@ -2060,11 +2062,11 @@ details.note-item > summary {
   cursor: pointer;
 }
 
-details.note-item > summary::-webkit-details-marker {
+details.note-item>summary::-webkit-details-marker {
   display: none;
 }
 
-details.note-item > summary:hover {
+details.note-item>summary:hover {
   background: #fff9fb;
 }
 
@@ -2077,7 +2079,7 @@ details.note-item > summary:hover {
   transition: transform 0.2s ease;
 }
 
-details.note-item[open] > summary .note-chevron {
+details.note-item[open]>summary .note-chevron {
   transform: rotate(0deg);
 }
 
@@ -2108,12 +2110,16 @@ details.note-item[open] > summary .note-chevron {
 
 .data-table caption {
   text-align: left;
-  padding: 14px 18px 8px;
+  padding: 14px 16px 10px;
   font-family: 'Mali', cursive;
   font-size: 17px;
   font-weight: 700;
   color: var(--rose-deep);
+  width: 100%;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
+
 
 .data-table thead th {
   background: var(--bg2);
@@ -2201,6 +2207,7 @@ details.note-item[open] > summary .note-chevron {
 }
 
 @container (max-width: 620px) {
+
   .data-table,
   .data-table thead,
   .data-table tbody,
@@ -2209,6 +2216,7 @@ details.note-item[open] > summary .note-chevron {
   .data-table th,
   .data-table td {
     display: block;
+    width: 100%;
   }
 
   .data-table thead {
@@ -2216,12 +2224,19 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .data-table caption {
-    padding: 14px 14px 6px;
+    display: block;
+    width: 100%;
+    padding: 8px 12px 6px;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .data-table tbody tr,
   .data-table tfoot tr {
-    margin: 10px 12px;
+    width: auto;
+    margin: 10px 8px;
     border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
@@ -2236,7 +2251,11 @@ details.note-item[open] > summary .note-chevron {
   .data-table tfoot th {
     background: var(--bg2);
     border-top: none;
-    padding: 10px 12px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .data-table tbody td,
@@ -2246,7 +2265,7 @@ details.note-item[open] > summary .note-chevron {
     align-items: center;
     gap: 12px;
     text-align: right !important;
-    padding: 9px 12px;
+    padding: 9px 14px;
     border-top: 1px solid var(--bg2);
     white-space: normal !important;
   }
@@ -2260,6 +2279,84 @@ details.note-item[open] > summary .note-chevron {
     flex-shrink: 0;
   }
 }
+
+@media (max-width: 640px) {
+  .table-region {
+    container-type: normal;
+  }
+
+  .data-table,
+  .data-table thead,
+  .data-table tbody,
+  .data-table tfoot,
+  .data-table tr,
+  .data-table th,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table caption {
+    display: block;
+    width: 100%;
+    padding: 8px 10px 6px;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .data-table tbody tr,
+  .data-table tfoot tr {
+    width: auto;
+    margin: 10px 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .data-table tfoot tr {
+    background: var(--bg);
+  }
+
+  .data-table tbody th,
+  .data-table tfoot th {
+    background: var(--bg2);
+    border-top: none;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .data-table tbody td,
+  .data-table tfoot td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right !important;
+    padding: 9px 14px;
+    border-top: 1px solid var(--bg2);
+    white-space: normal !important;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
 
 /* Evidence Tabs */
 .ev-tablist {
@@ -2544,7 +2641,7 @@ details.note-item[open] > summary .note-chevron {
     margin-top: -30px;
   }
 
-  .hero-right > a {
+  .hero-right>a {
     display: block;
     width: 100%;
   }
@@ -2647,7 +2744,7 @@ details.note-item[open] > summary .note-chevron {
     gap: 10px;
   }
 
-  .verify-item + .verify-item {
+  .verify-item+.verify-item {
     border-left: none;
     border-top: 1px solid var(--line);
     padding-left: 8px;
@@ -2771,6 +2868,7 @@ details.note-item[open] > summary .note-chevron {
 }
 
 @media (pointer: coarse) {
+
   .btn,
   .b-tab,
   .m-tab,
