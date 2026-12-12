@@ -184,13 +184,13 @@ summary:focus-visible,
 }
 
 .logo {
-  display: inline-flex;
-  flex-direction: column;
+  display: block;
   font-family: 'Mali', cursive;
   font-weight: 700;
   font-size: 21px;
   color: var(--rose-deep);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -2511,40 +2511,56 @@ details.note-item[open] > summary .note-chevron {
 
   .hero {
     padding: 0 0 24px;
+    min-height: calc(100svh - 62px);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
   }
 
   .hero-in {
     display: flex;
     flex-direction: column;
     gap: 0;
+    width: 100%;
   }
 
   .hero-right {
     order: -1;
     width: 100%;
+    display: block;
     pointer-events: none;
+  }
+
+  .hero-right > a {
+    display: block;
+    width: 100%;
   }
 
   .poster {
     max-width: 100%;
+    width: 100%;
+    height: auto;
+    margin: 0;
     border-radius: 0;
     border: none;
     box-shadow: none;
     padding: 0;
     transform: none;
-    background: transparent;
+    background: linear-gradient(to bottom, transparent 55%, var(--bg) 85%);
   }
 
   .poster img {
-    height: 50svh;
-    min-height: 300px;
-    max-height: 460px;
+    width: 100%;
+    height: 55svh;
+    min-height: 320px;
+    max-height: none;
+    aspect-ratio: auto;
     object-fit: cover;
     object-position: top center;
     border-radius: 0;
     border: none;
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
   }
 
   .poster figcaption {
@@ -2552,8 +2568,8 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero-left {
-    margin-top: -54px;
-    padding: 0 18px;
+    margin-top: -60px;
+    padding: 0 18px 14px;
     position: relative;
     z-index: 4;
     width: 100%;
@@ -2561,25 +2577,34 @@ details.note-item[open] > summary .note-chevron {
   }
 
   .hero h1 {
-    font-size: clamp(28px, 7.2vw, 38px);
+    font-size: clamp(26px, 6.8vw, 38px);
+    margin: 0 0 8px;
     text-shadow: 0 0 16px var(--bg), 0 0 24px var(--bg);
   }
 
   .hero-sub {
     margin-inline: auto;
-    font-size: 14.5px;
+    font-size: 13.5px;
+    line-height: 1.65;
   }
 
   .hero-meta-row {
     justify-content: center;
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .hero-meta-chip {
+    padding: 4px 10px;
+    font-size: 11.5px;
   }
 
   .hero-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    max-width: 420px;
-    margin: 20px auto 4px;
+    max-width: 400px;
+    margin: 14px auto 0;
   }
 
   .hero-cta .btn-full {
@@ -2654,6 +2679,10 @@ details.note-item[open] > summary .note-chevron {
 @media (max-width: 640px) {
   section {
     padding: 46px 16px 18px;
+  }
+
+  section.hero {
+    padding: 0 0 24px;
   }
 
   .topbar-in {
