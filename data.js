@@ -287,7 +287,7 @@ const CONFIG = {
   ],
   boardsList: [
     [1, "กระดานเปิด Donate For L", 5000],
-    [2, "กระดานรอแอลไลฟ์", 5432],
+    [2, "กระดานรอน้องไลฟ์", 5432],
     [3, "#LTrainToDream", 10000],
     [4, "L's Jigsaw", 10000],
     [5, "ทำ Artwork ไม่ทัน", 5200],
@@ -322,25 +322,25 @@ const CONFIG = {
     [34, "ตู้เพลงแอ่นแอ๊นอนันต์อันอัน ซีซั่น 3", 1120],
     [35, "CatRabbit Cafe 2", 5000],
     [36, "LIGHT UP! V.2", 10000],
-    [36, "L's Potion", 10000],
-    [36, "โดเนทเท่าไหร่ทบเท่านั้น 2", 5040],
-    [37, "Fan Festival", 14332],
-    [38, "L's Train to Dream", 8000],
-    [39, "L's Flower Garden", 10000],
-    [40, "Space Live", 4632.44],
-    [41, "พาแอลนั่งรถไฟกลับบ้าน", 10050],
-    [42, "Lucky 4", 10240],
-    [43, "Flower For L", 16950],
-    [44, "พาแอลไปญี่ปุ่น", 48490],
-    [45, "โหลแก้วทั้ง 4 ของแอล", 54444],
-    [46, "ตามหาของเล่นให้ ด.ญ.แอล", 7777],
-    [47, "แอลซาวะ", 7777],
-    [48, "โดเนทเท่าไหร่ทบเท่านั้น 3", 5000],
-    [49, "Final Project", 77777],
-    [50, "Last Hope, Last Chance", 102000],
-    [51, "One Last Miracle", 161099.99],
-    [52, "Beyond The Miracle", 88563.08],
-    [53, "โค้งสุดท้าย Final Season Part 5", 28535.64],
+    [37, "L's Potion", 10000],
+    [38, "โดเนทเท่าไหร่ทบเท่านั้น 2", 5040],
+    [39, "Fan Festival", 14332],
+    [40, "L's Train to Dream", 8000],
+    [41, "L's Flower Garden", 10000],
+    [42, "Space Live", 4632.44],
+    [43, "พาแอลนั่งรถไฟกลับบ้าน", 10050],
+    [44, "Lucky 4", 10240],
+    [45, "Flower For L", 16950],
+    [46, "พาแอลไปญี่ปุ่น", 48490],
+    [47, "โหลแก้วทั้ง 4 ของแอล", 54444],
+    [48, "ตามหาของเล่นให้ ด.ญ.แอล", 7777],
+    [49, "แอลซาวะ", 7777],
+    [50, "โดเนทเท่าไหร่ทบเท่านั้น", 5000],
+    [51, "Final Project", 77777],
+    [52, "Last Hope, Last Chance", 102000],
+    [53, "One Last Miracle", 161099.99],
+    [54, "Beyond The Miracle", 88563.08],
+    [55, "โค้งสุดท้าย Final Season Part 4", 28535.64]
   ],
   bonusList: [
     ["baht", 1400], ["baht", 1000], ["baht", 4000], ["baht", 3500],
@@ -355,6 +355,187 @@ const CONFIG = {
     ["token", 3057.02], ["token", 2158]
   ],
   specialFundsList: [
-    ["กองทุน Just fund for L", 1834]
-  ]
+    ["กองทุน Just Fund For L", 1834]
+  ],
+  report: {
+    periodLabel: "01 ก.ค. – 28 พ.ย. 2569",
+    sheetUrl: "https://docs.google.com/spreadsheets/d/1JHRIqj8PKnk8FhTuGBfbS2mJfrsanBOOzj7itHYEnAA/edit?usp=sharing",
+    summary: {
+      boardsCount: 55,
+      donorsCount: 283,
+      donationsCount: 3500,
+      donateBaht: 869857.15,
+      cashBonusBaht: 66703.00,
+      donatePlusBonusBaht: 936560.15,
+      handshakePreorderBaht: 85996.00,
+      totalGe6Baht: 1022556.15,
+      tokensPurchased: 14429.00,
+      tokensRedeemed: 1059.00,
+      tokensReceived: 13370.00,
+      tokensBonus: 13333.52,
+      tokensFund: 1834.00,
+      totalTokens: 29596.52
+    },
+    accountLedger: [
+      { label: "ยอดยกมาตั้งต้น (01/07/2569)", amount: 538.44, group: "ge6", sign: "+" },
+      { label: "รวมรายการฝากตามสเตทเมนต์ฝั่ง GE6 (ก.ค. - 12 พ.ย. 69)", amount: 1049980.44, group: "ge6", sign: "+" },
+      { label: "รวมรายการถอนตามสเตทเมนต์ฝั่ง GE6 (ก.ค. - 12 พ.ย. 69)", amount: 1005763.30, group: "ge6", sign: "-" },
+      { label: "ยอดคงเหลือฝั่ง GE6 ณ วันที่ 12/11/2569", amount: 44755.58, group: "ge6", highlight: "subtotal" },
+      { label: "รายการฝากโอนผิดบัญชี - งานรับปริญญา (19-20 พ.ย. 69, ไม่เกี่ยวกับ GE6)", amount: 370.00, group: "closing", sign: "+" },
+      { label: "รายการถอนโอนคืนปิดบัญชีรวม (28/11/2569)", amount: 45125.58, group: "closing", sign: "-" },
+      { label: "ยอดคงเหลือสุทธิหลังโอนคืน (ณ 28/11/2569)", amount: 0.00, group: "closing", highlight: "zero" },
+      { label: "รวมรายการถอนฝั่ง GE6 (รวมโอนคืนยอดคงเหลือ GE6)", amount: 1050518.88, group: "totals" },
+      { label: "รายการถอนคืนยอดโอนผิดบัญชี (งานรับปริญญา)", amount: 370.00, group: "totals" },
+      { label: "รวมรายการถอนทั้งสิ้นทุกประเภท (ถึง 28/11/2569)", amount: 1050888.88, group: "totals", highlight: "strong" }
+    ],
+    reconciliation: {
+      statementGe6Outflow: 1050518.88,
+      countedGe6Total: 1022556.15,
+      excessAmount: 27962.73,
+      openingBalancePart: 538.44,
+      unloggedDepositPart: 27424.29
+    },
+    monthlyStatements: [
+      {
+        month: "ก.ค. 69",
+        txCount: 69,
+        withdrawals: 0.00,
+        deposits: 20609.00,
+        endingBalance: 21147.44,
+        pdfLabel: "07-2026.pdf",
+        pdfUrl: "https://drive.google.com/file/d/10jzDbvnHN6xef0DAcl_LarcDPoNrdHya/view?usp=sharing"
+      },
+      {
+        month: "ส.ค. 69",
+        txCount: 613,
+        withdrawals: 0.00,
+        deposits: 129095.00,
+        endingBalance: 150242.44,
+        pdfLabel: "08-2026.pdf",
+        pdfUrl: "https://drive.google.com/file/d/1KNmTWW4WH754mCrihpkfYPyN-HNxwx7g/view?usp=drive_link"
+      },
+      {
+        month: "ก.ย. 69",
+        txCount: 399,
+        withdrawals: 30385.00,
+        deposits: 94754.00,
+        endingBalance: 214611.44,
+        pdfLabel: "09-2026.pdf",
+        pdfUrl: "https://drive.google.com/file/d/1x_G5ax_vOiUXz_GdZtRQgiUFMgTQv27K/view?usp=drive_link"
+      },
+      {
+        month: "ต.ค. 69",
+        txCount: 1037,
+        withdrawals: 494825.00,
+        deposits: 300527.21,
+        endingBalance: 20313.65,
+        pdfLabel: "10-2026.pdf",
+        pdfUrl: "https://drive.google.com/file/d/1FZRR7UgvYglkwWu_s-8sq0DMKz1NhG2N/view?usp=drive_link"
+      },
+      {
+        month: "พ.ย. 69 (ถึง 12 พ.ย.)",
+        txCount: 1616,
+        withdrawals: 480553.30,
+        deposits: 504995.23,
+        endingBalance: 44755.58,
+        pdfLabel: "11-2026.pdf",
+        pdfUrl: "https://drive.google.com/file/d/1e7got8vuGK6ZKuJnPR5jDmktZVZEz8qR/view?usp=drive_link"
+      }
+    ],
+    postClosingTransactions: [
+      { date: "19/11/2569", withdrawal: null, deposit: 200.00, balance: 44955.58, note: "โอนผิดบัญชี (งานรับปริญญา)", kind: "wrong-transfer" },
+      { date: "20/11/2569", withdrawal: null, deposit: 7.00, balance: 44962.58, note: "โอนผิดบัญชี (งานรับปริญญา)", kind: "wrong-transfer" },
+      { date: "20/11/2569", withdrawal: null, deposit: 163.00, balance: 45125.58, note: "โอนผิดบัญชี (งานรับปริญญา)", kind: "wrong-transfer" },
+      { date: "28/11/2569", withdrawal: 1.00, deposit: null, balance: 45124.58, note: "โอนทดสอบก่อนโอนคืนยอดจริง", kind: "closing" },
+      { date: "28/11/2569", withdrawal: 45124.58, deposit: null, balance: 0.00, note: "โอนคืนค่าสำรองซื้อโทเค่น + คืนยอดโอนผิด (ปิดบัญชี)", kind: "closing" }
+    ],
+    notes: [
+      {
+        id: "closing-reimbursement",
+        title: "1. การโอนคืนค่าสำรองซื้อโทเค่นและยอดโอนผิดบัญชี (28/11/2569)",
+        summary: "โอนคืน 2 รายการ รวม 45,125.58 บาท (ฝั่ง GE6 44,755.58 + งานรับปริญญา 370.00) คงเหลือสุทธิ 0.00 บาท",
+        body: "ช่วงท้ายของการระดมทุน บัญชีถูกล็อคทำให้ไม่สามารถโอนเงินออกไปซื้อโทเค่นได้ จึงให้ผู้เกี่ยวข้องสำรองจ่ายแทนไปก่อน แล้วจึงโอนเงินออกจากบัญชีคืนให้ภายหลังในวันที่ 28/11/2569 จำนวน 2 รายการ (1.00 + 45,124.58 = 45,125.58 บาท) ซึ่งเป็นการโอนรวมยอดคงเหลือฝั่ง GE6 ณ 12/11/2569 (44,755.58 บาท) เข้ากับยอดฝากที่โอนผิดบัญชีของงานรับปริญญาในวันที่ 19-20/11/2569 (370.00 บาท ไม่เกี่ยวกับ GE6) ทำให้ยอดถอนฝั่ง GE6 สุทธิเท่ากับ 1,050,518.88 บาท ยอดถอนคืนงานรับปริญญา 370.00 บาท รวมยอดถอนทั้งบัญชี 1,050,888.88 บาท และยอดคงเหลือสุทธิเป็น 0.00 บาท"
+      },
+      {
+        id: "reconciliation-diff",
+        title: "2. ยอดเงินส่วนต่างฝั่ง GE6 (27,962.73 บาท)",
+        summary: "ยอดเงินตามสเตทเมนต์สูงกว่ายอดที่นับได้ 27,962.73 บาท และเงินทั้งหมดถูกใช้โหวตครบ 0.00 บาทแล้ว",
+        body: "ยอดเงินฝั่ง GE6 ตามสเตทเมนต์ที่เบิกจ่ายไปทั้งหมด (1,050,518.88 บาท ซึ่งรวมยอดยกมาตั้งต้น 538.44 บาท และไม่รวมยอดโอนผิดงานรับปริญญา 370.00 บาท) สูงกว่ายอดรวม GE6 ที่นับได้ (ยอดโดเนท 869,857.15 บาท + ยอดทบ 66,703.00 บาท + ยอดพรีบัตรจับมือ 85,996.00 บาท = 1,022,556.15 บาท) อยู่ 27,962.73 บาท (ประกอบด้วยยอดยกมาตั้งต้น 538.44 บาท และยอดฝากที่เกินจากยอดที่นับได้ 27,424.29 บาท ซึ่งอาจเกิดจากการโอนแล้วไม่ได้แปะสลิปหรือยอดโอนหน้างานที่นับไม่ครบ) ทั้งนี้ เงินทั้งหมดในบัญชีฝั่ง GE6 ถูกนำไปใช้ซื้อโทเค่นโหวตทั้งหมดแล้ว โดยเหลือยอดคงเหลือสุทธิ 0.00 บาท"
+      }
+    ],
+    votingRounds: [
+      { round: 1, datetime: "11/11/2569 19:34", tokens: 2000.00 },
+      { round: 2, datetime: "11/11/2569 22:13", tokens: 2000.00 },
+      { round: 3, datetime: "12/11/2569 00:13", tokens: 2000.00 },
+      { round: 4, datetime: "12/11/2569 06:15", tokens: 2667.00 },
+      { round: 5, datetime: "12/11/2569 19:03", tokens: 2000.00 },
+      { round: 6, datetime: "12/11/2569 19:27", tokens: 2000.00 },
+      { round: 7, datetime: "12/11/2569 19:45", tokens: 1762.00 }
+    ],
+    tokenReceipts: [
+      { no: 1, datetime: "26/10/2569 12:09", tokens: 1500.00 },
+      { no: 2, datetime: "27/10/2569 23:16", tokens: 4290.00 },
+      { no: 3, datetime: "04/11/2569 22:15", tokens: 1733.00 },
+      { no: 4, datetime: "12/11/2569", tokens: 5168.00 }
+    ],
+    reimbursements: [
+      { no: 1, datetime: "28/11/2569 17:23", bank: "ธนาคารกสิกรไทย (24xxxx3911)", amount: 1.00, note: "โอนทดสอบก่อนโอนคืนยอดจริง" },
+      { no: 2, datetime: "28/11/2569 17:27", bank: "ธนาคารไทยพาณิชย์ (40xxxx0547)", amount: 45124.58, note: "โอนคืนค่าสำรองซื้อโทเค่นจนยอดคงเหลือบัญชีเป็น 0.00 บาท" }
+    ],
+    preorderOrders: [
+      { no: 1, label: "4 ออเดอร์ (30,385 + 25,295 + 27,820 + 27,820 บาท)", qty: 264, totalBaht: 111320.00, note: "Mini Photobook Edition + HS Ticket / MYO (Redeemed)" },
+      { no: 2, label: "2 ออเดอร์ (27,820 + 9,720 บาท)", qty: 89, totalBaht: 37540.00, note: "Mini Photobook Edition + CD Edition (Redeemed)" }
+    ],
+    tokenTransactions: [
+      { no: 1, period: "ก.ย. 2569", type: "Redeem", detail: "Redeem 126, 60 GE6" },
+      { no: 2, period: "26 ก.ย. - 07 ต.ค. 2569", type: "Redeem", detail: "Redeem 12, 18, 135, 12, 33, 198 GE6" },
+      { no: 3, period: "20 ต.ค. - 29 ต.ค. 2569", type: "Redeem / Receive", detail: "Redeem 198, 198, 9, 60 / Receive 1,500, 4,290 GE6" },
+      { no: 4, period: "04 พ.ย. - 12 พ.ย. 2569", type: "Receive / Major vote", detail: "Receive 1,733, 85 / โหวต 2,000, 2,000, 2,000 GE6" },
+      { no: 5, period: "12 พ.ย. 2569", type: "Receive / Major vote", detail: "Receive 304, 5,458 / โหวต 2,667, 2,000, 2,000, 1,762 GE6" }
+    ],
+    driveFolders: [
+      {
+        id: "main",
+        title: "โฟลเดอร์หลัก (รวมหลักฐานทั้งหมด)",
+        subtitle: "รวมไฟล์ Statement และหลักฐานทุกหมวดของ GE6",
+        url: "https://drive.google.com/drive/folders/1SfkQHRya6q4vsbmsvYIDZpZQNB3R9kMm?usp=drive_link"
+      },
+      {
+        id: "statement",
+        title: "1. Statement ทั้งหมด",
+        subtitle: "ไฟล์ PDF รายการเดินบัญชีรายเดือน ก.ค. – พ.ย. 2569",
+        url: "https://drive.google.com/drive/folders/144tWshF_RcF0swfBwnEEXfj1tZaFYE6H?usp=drive_link"
+      },
+      {
+        id: "voting",
+        title: "2. หลักฐานการโหวต (7 รอบ)",
+        subtitle: "สลิปการโหวตจริงในแอป iAM48 รวม 14,429.00 Tokens",
+        url: "https://drive.google.com/drive/folders/17L6pX3L2XabXcoP0_Of0fclwPbgXZIXH?usp=drive_link"
+      },
+      {
+        id: "seller-tokens",
+        title: "3. ได้รับโทเค่นจากผู้ขาย (4 รายการ)",
+        subtitle: "หลักฐานการรับโทเค่นจากผู้ขาย รวม 12,691.00 Tokens",
+        url: "https://drive.google.com/drive/folders/1xdp0ECyr_cnSi0JD4tijmpPa8DeQMCA9?usp=drive_link"
+      },
+      {
+        id: "token-tx",
+        title: "4. Token Transactions (5 รูป)",
+        subtitle: "ประวัติ Redeem, Receive และ Major vote ในแอป",
+        url: "https://drive.google.com/drive/folders/19JlaWHH8pEcLEJ4BDWDGYOal6gMu02TA?usp=drive_link"
+      },
+      {
+        id: "preorder",
+        title: "5. ยอดพรีออเดอร์บัตรจับมือทั้งหมด",
+        subtitle: "หลักฐานคำสั่งซื้อพรีออเดอร์ 6 ออเดอร์ (353 ชิ้น)",
+        url: "https://drive.google.com/drive/folders/1pKnTq04HYaB7f-WADczPyPsLr62iZvMM?usp=drive_link"
+      },
+      {
+        id: "reimburse",
+        title: "6. โอนคืนค่าสำรองซื้อโทเค่น",
+        subtitle: "สลิปโอนคืน 2 รายการ วันที่ 28/11/2569 ปิดบัญชี 0.00 บาท",
+        url: "https://drive.google.com/drive/folders/1xtdwi7bavloSUvSYlnfplhc6DmMcSNLx?usp=drive_link"
+      }
+    ]
+  }
 };
