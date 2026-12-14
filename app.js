@@ -223,11 +223,6 @@ const ICONS = {
   const tableEl = document.getElementById('sTable');
   if (!podiumEl || !tableEl) return;
 
-  const supportersNote = document.getElementById('supportersNote');
-  if (supportersNote) {
-    supportersNote.textContent = CONFIG.donationDisclaimer || 'ขอขอบคุณทุกการสนับสนุน';
-  }
-
   const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.protocol === 'file:';
   const shareToolbar = document.querySelector('.share-toolbar');
   if (shareToolbar && isLocal) {
@@ -248,16 +243,24 @@ const ICONS = {
     const rank = idx + 1;
     return `<div class="p-card p${rank}">
       <div class="ava-wrap r${rank}">
-        <img src="Donators/${safeFile(s[0])}.jpg" alt="${escapeHTML(s[0])}" class="ava-img" onerror="this.src='${fallbackSVG}'">
+        <img src="Donators/${safeFile(s[0])}.jpg" alt="${escapeHTML(s[0])}" class="ava-img" loading="lazy" width="86" height="86" data-podium-ava="1">
         <div class="rank-badge">${pad(rank)}</div>
       </div>
       <div class="p-body">
         <h3>${escapeHTML(s[0])}</h3>
         <div class="cnt">รวม ${fmt(s[1])} ครั้ง</div>
-        <button type="button" class="btn-share-podium" onclick="openRankingShareModal('user', ${idx})">${ICONS.share} แชร์อันดับ</button>
+        <button type="button" class="btn-share-podium" data-share-mode="user" data-share-value="${idx}">${ICONS.share} แชร์อันดับ</button>
       </div>
     </div>`;
   }).join('');
+
+  podiumEl.addEventListener('error', e => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.dataset.podiumAva && !img.dataset.fallbackApplied) {
+      img.dataset.fallbackApplied = '1';
+      img.src = fallbackSVG;
+    }
+  }, true);
 
   const searchInput = document.getElementById('supporterSearch');
   const countPill = document.getElementById('supporterResultCount');
@@ -282,16 +285,27 @@ const ICONS = {
       <div class="s-row">
         <span class="no">${item.idx + 1}</span>
         <span class="nm">
-          <img src="Donators/${safeFile(item.name)}.jpg" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ava-fallback\\' aria-hidden=\\'true\\'>${ICONS.cat.replace(/"/g, '&quot;')}</span>'">
+          <img src="Donators/${safeFile(item.name)}.jpg" alt="" loading="lazy" width="38" height="38" data-row-ava="1">
           <span>${escapeHTML(item.name)}</span>
         </span>
         <span class="ct">${fmt(item.count)} ครั้ง</span>
         <span class="act">
-          <button type="button" class="btn-share-row" onclick="openRankingShareModal('user', ${item.idx})">${ICONS.share} แชร์</button>
+          <button type="button" class="btn-share-row" data-share-mode="user" data-share-value="${item.idx}">${ICONS.share} แชร์</button>
         </span>
       </div>
     `).join('');
   }
+
+  tableEl.addEventListener('error', e => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.dataset.rowAva) {
+      const span = document.createElement('span');
+      span.className = 'ava-fallback';
+      span.setAttribute('aria-hidden', 'true');
+      span.innerHTML = ICONS.cat;
+      img.replaceWith(span);
+    }
+  }, true);
 
   renderSupporterRows();
   if (searchInput) searchInput.addEventListener('input', renderSupporterRows);
@@ -765,7 +779,7 @@ const ICONS = {
     return canvas;
   }
 
-  window.openRankingShareModal = async function (mode, value) {
+  async function openRankingShareModal(mode, value) {
     if (!shareDialog) return;
     const titleEl = document.getElementById('shareModalTitle');
     const loadingEl = document.getElementById('shareLoading');
@@ -793,7 +807,13 @@ const ICONS = {
     imgEl.src = canvas.toDataURL('image/png');
     loadingEl.style.display = 'none';
     imgEl.style.display = 'block';
-  };
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-share-mode][data-share-value]');
+    if (!btn) return;
+    openRankingShareModal(btn.dataset.shareMode, Number(btn.dataset.shareValue));
+  });
 
   const downloadBtn = document.getElementById('btnDownloadCard');
   if (downloadBtn) {
@@ -820,37 +840,60 @@ const ICONS = {
 
   let currentModalTab = 'boards';
   let currentBonusFilter = 'all';
+  const boardTabs = [
+    ['tabModeBoards', 'boards'],
+    ['tabModeBonus', 'bonus'],
+    ['tabModeFund', 'fund']
+  ].map(([id, key]) => ({ el: document.getElementById(id), key })).filter(x => x.el);
+  const boardSearchInput = document.getElementById('boardSearchInput');
 
-  window.switchBoardsTab = function (tab) {
+  function activateBoardsTab(tab, moveFocus = false) {
     currentModalTab = tab;
-    [
-      ['tabModeBoards', 'boards'],
-      ['tabModeBonus', 'bonus'],
-      ['tabModeFund', 'fund']
-    ].forEach(([id, key]) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.toggle('active', tab === key);
-        el.setAttribute('aria-selected', String(tab === key));
-      }
+    boardTabs.forEach(({ el, key }) => {
+      const active = key === tab;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-selected', String(active));
+      el.tabIndex = active ? 0 : -1;
+      if (active && moveFocus) el.focus();
     });
     const searchWrap = document.getElementById('boardsSearchWrap');
     const bonusWrap = document.getElementById('bonusFilterWrap');
     if (searchWrap) searchWrap.style.display = tab === 'boards' ? 'flex' : 'none';
     if (bonusWrap) bonusWrap.style.display = tab === 'bonus' ? 'block' : 'none';
     renderBoardsModalContent();
-  };
+  }
 
-  window.setBonusFilter = function (filter, btnEl) {
-    currentBonusFilter = filter;
-    document.querySelectorAll('#bonusFilterTabs .b-tab').forEach(btn => btn.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    renderBoardsModalContent();
-  };
+  boardTabs.forEach(({ el, key }, idx) => {
+    el.addEventListener('click', () => activateBoardsTab(key, false));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activateBoardsTab(boardTabs[(idx + 1) % boardTabs.length].key, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activateBoardsTab(boardTabs[(idx - 1 + boardTabs.length) % boardTabs.length].key, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activateBoardsTab(boardTabs[0].key, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activateBoardsTab(boardTabs[boardTabs.length - 1].key, true);
+      }
+    });
+  });
 
-  window.renderBoardsList = function () {
-    renderBoardsModalContent();
-  };
+  if (boardSearchInput) {
+    boardSearchInput.addEventListener('input', renderBoardsModalContent);
+  }
+
+  document.querySelectorAll('#bonusFilterTabs .b-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentBonusFilter = btn.dataset.filter || 'all';
+      document.querySelectorAll('#bonusFilterTabs .b-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBoardsModalContent();
+    });
+  });
 
   function renderBoardsModalContent() {
     const container = document.getElementById('boardsListContainer');

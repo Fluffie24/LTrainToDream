@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+  <title>OG Main · L · GE2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Outfit:wght@600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff7f9;
+      --bg2: #fdeef3;
+      --rose: #b82356;
+      --rose-accent: #d23c6d;
+      --rose-deep: #8e1d49;
+      --ink: #5c1a33;
+      --muted: #7a455a;
+      --gold: #8c6312;
+      --gold-ink: #6a480c;
+      --gold-bg: #fdf8ee;
+      --gold-line: #ead5a7;
+      --line: #f3d2de;
+      --ok: #126b49;
+      --ok-bg: #ebf9f2;
+      --ok-line: #b7e6cf;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: 'Prompt', sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(560px 420px at 14% 88%, rgba(210, 60, 109, 0.09) 0%, rgba(210, 60, 109, 0) 70%),
+        radial-gradient(460px 340px at 78% 18%, rgba(224, 169, 56, 0.10) 0%, rgba(224, 169, 56, 0) 72%),
+        linear-gradient(125deg, #fff9fb 0%, #fff2f6 52%, #fde8f0 100%);
+    }
+
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #b82356 0%, #d23c6d 55%, #e0a938 100%);
+      z-index: 10;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .left-col {
+      position: absolute;
+      left: 58px;
+      top: 44px;
+      bottom: 36px;
+      width: 668px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-rose {
+      width: 20px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--rose-accent);
+    }
+
+    .bar-gold {
+      width: 14px;
+      height: 6px;
+      border-radius: 99px;
+      background: #dfa93b;
+    }
+
+    .eyebrow-text {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      letter-spacing: 0.09em;
+      color: var(--rose-deep);
+    }
+
+    .headline {
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .headline-line1 {
+      display: block;
+      font-size: 46px;
+      line-height: 1.32;
+    }
+
+    .headline-line2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    .hl {
+      position: relative;
+      display: inline-block;
+      font-size: 56px;
+      color: var(--rose);
+      padding-inline: 5px;
+      z-index: 1;
+    }
+
+    .hl::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 13px;
+      background: #f7d0df;
+      border-radius: 7px;
+      z-index: -1;
+    }
+
+    .center-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fdf6e3 0%, #faecc7 100%);
+      border: 1.5px solid var(--gold-line);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      color: var(--gold-ink);
+      box-shadow: 0 4px 12px rgba(140, 99, 18, 0.12);
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .subtitle {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 500;
+      font-size: 20.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .subtitle strong {
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    .divider {
+      width: 84px;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--rose-accent) 0%, #e0a938 100%);
+      margin: 14px 0 16px;
+    }
+
+    .stats-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: 0 8px 20px rgba(92, 26, 51, 0.06);
+    }
+
+    .stat-card.is-gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-line);
+    }
+
+    .stat-card.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-line);
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .stat-card.is-gold .stat-label {
+      color: var(--gold-ink);
+    }
+
+    .stat-card.is-ok .stat-label {
+      color: var(--ok);
+    }
+
+    .stat-val {
+      font-family: 'Prompt', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--rose-deep);
+      white-space: nowrap;
+    }
+
+    .stat-card.is-gold .stat-val {
+      color: var(--gold);
+    }
+
+    .stat-card.is-ok .stat-val {
+      color: var(--ok);
+    }
+
+    .stat-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .footer-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .footer-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-accent), #e0a938);
+      flex-shrink: 0;
+    }
+
+    .poster-card {
+      position: absolute;
+      right: 52px;
+      top: 38px;
+      width: 374px;
+      transform: rotate(2deg);
+      background: linear-gradient(145deg, #ffffff, #fff2f6);
+      padding: 12px 12px 0;
+      border-radius: 22px;
+      border: 2px solid #f5cde0;
+      box-shadow: 0 22px 48px rgba(92, 26, 51, 0.16);
+      z-index: 4;
+    }
+
+    .poster-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1448 / 2048;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+    }
+
+    .poster-caption {
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 6px 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-accent"></div>
+
+    <svg class="sparkles" viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+      <path d="M744 64 L748 76 L760 80 L748 84 L744 96 L740 84 L728 80 L740 76 Z" fill="#d23c6d" opacity="0.22"/>
+      <path d="M1152 104 L1155 113 L1164 116 L1155 119 L1152 128 L1149 119 L1140 116 L1149 113 Z" fill="#e0a938" opacity="0.45"/>
+      <path d="M754 552 L757 560 L765 563 L757 566 L754 574 L751 566 L743 563 L751 560 Z" fill="#e0a938" opacity="0.38"/>
+      <circle cx="1158" cy="542" r="5" fill="#d23c6d" opacity="0.22"/>
+      <circle cx="722" cy="144" r="4" fill="#e0a938" opacity="0.35"/>
+    </svg>
+
+    <div class="left-col">
+      <div class="top-group">
+        <div class="eyebrow">
+          <span class="eyebrow-bars">
+            <span class="bar-rose"></span>
+            <span class="bar-gold"></span>
+          </span>
+          <span class="eyebrow-text">L TRAIN TO DREAM · BNK48 &amp; CGM48 GE2026</span>
+        </div>
+
+        <h1 class="headline">
+          <span class="headline-line1">ขอบคุณที่พาแอลมา</span>
+          <span class="headline-line2">
+            <span class="hl">อันดับที่ 13</span>
+            <span class="center-badge">★ UNDERGIRLS CENTER</span>
+          </span>
+        </h1>
+
+        <p class="subtitle">
+          Center เพลง <strong>Wataridoritachi ni Sora wa Mienai</strong><br>
+          แอล สิริกร นิลกษาปน์ (L BNK48 · Team NV)
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-label">ยอดเงิน GE6 รวม</div>
+            <div class="stat-val">1,022,556.15</div>
+            <div class="stat-sub">บาท · 55 กระดาน · 283 คน</div>
+          </div>
+          <div class="stat-card is-gold">
+            <div class="stat-label">Tokens ยอดจริง</div>
+            <div class="stat-val">29,596.52</div>
+            <div class="stat-sub">Tokens · โหวตครบ 7 รอบ</div>
+          </div>
+          <div class="stat-card is-ok">
+            <div class="stat-label">สถานะบัญชีสุทธิ</div>
+            <div class="stat-val">0.00 บาท</div>
+            <div class="stat-sub">ปิดบัญชีครบ 28/11/69</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-anchor">
+        <span class="footer-dot"></span>
+        <span>ltraintodream.vercel.app</span>
+      </div>
+    </div>
+
+    <figure class="poster-card">
+      <img src="/Pics/poster.jpg" alt="โปสเตอร์ GE2026 ของแอล BNK48">
+      <figcaption class="poster-caption">โปสเตอร์ GE6 · แอล BNK48 Team NV</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

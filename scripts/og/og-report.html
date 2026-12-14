@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, initial-scale=1.0">
+  <title>OG Report · L · GE2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Outfit:wght@600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff7f9;
+      --rose: #b82356;
+      --rose-accent: #d23c6d;
+      --rose-deep: #8e1d49;
+      --ink: #5c1a33;
+      --muted: #7a455a;
+      --gold: #8c6312;
+      --gold-ink: #6a480c;
+      --gold-bg: #fdf8ee;
+      --gold-line: #ead5a7;
+      --line: #f3d2de;
+      --ok: #126b49;
+      --ok-bg: #ebf9f2;
+      --ok-line: #b7e6cf;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: 'Prompt', sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(540px 400px at 12% 88%, rgba(210, 60, 109, 0.08) 0%, rgba(210, 60, 109, 0) 70%),
+        radial-gradient(460px 360px at 88% 16%, rgba(18, 107, 73, 0.07) 0%, rgba(18, 107, 73, 0) 70%),
+        linear-gradient(125deg, #fff9fb 0%, #fff2f6 52%, #fde8f0 100%);
+    }
+
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #b82356 0%, #d23c6d 50%, #126b49 100%);
+      z-index: 10;
+    }
+
+    .left-col {
+      position: absolute;
+      left: 58px;
+      top: 44px;
+      bottom: 36px;
+      width: 684px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-rose {
+      width: 20px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--rose-accent);
+    }
+
+    .bar-ok {
+      width: 14px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--ok);
+    }
+
+    .eyebrow-text {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.09em;
+      color: var(--rose-deep);
+    }
+
+    .headline {
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 1.32;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hl {
+      position: relative;
+      display: inline-block;
+      color: var(--rose);
+      padding-inline: 5px;
+      z-index: 1;
+    }
+
+    .hl::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 11px;
+      background: #f7d0df;
+      border-radius: 6px;
+      z-index: -1;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .kpi-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 18px;
+      box-shadow: 0 8px 22px rgba(92, 26, 51, 0.06);
+    }
+
+    .kpi-card.is-gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-line);
+    }
+
+    .kpi-card.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-line);
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-card.is-gold .kpi-label {
+      color: var(--gold-ink);
+    }
+
+    .kpi-card.is-ok .kpi-label {
+      color: var(--ok);
+    }
+
+    .kpi-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1.25;
+      color: var(--rose-deep);
+    }
+
+    .kpi-card.is-gold .kpi-val {
+      color: var(--gold);
+    }
+
+    .kpi-card.is-ok .kpi-val {
+      color: var(--ok);
+    }
+
+    .kpi-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .footer-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .footer-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-accent), var(--ok));
+      flex-shrink: 0;
+    }
+
+    .proof-card {
+      position: absolute;
+      right: 54px;
+      top: 44px;
+      bottom: 44px;
+      width: 356px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 20px 44px rgba(92, 26, 51, 0.12);
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+
+    .proof-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .avatar-ring {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #d23c6d 0%, #e0a938 100%);
+      box-shadow: 0 10px 24px rgba(184, 35, 86, 0.18);
+      margin-bottom: 14px;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      display: block;
+    }
+
+    .proof-title {
+      font-family: 'Mali', cursive;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--rose-deep);
+    }
+
+    .proof-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fdf6e3;
+      border: 1.5px solid var(--gold-line);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-ink);
+    }
+
+    .proof-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+      margin: 14px 0;
+    }
+
+    .check-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      list-style: none;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff9fb;
+      border: 1px solid #f7dce6;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-ic {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-ic svg {
+      width: 13px;
+      height: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-accent"></div>
+
+    <div class="left-col">
+      <div class="top-group">
+        <div class="eyebrow">
+          <span class="eyebrow-bars">
+            <span class="bar-rose"></span>
+            <span class="bar-ok"></span>
+          </span>
+          <span class="eyebrow-text">FINANCIAL TRANSPARENCY REPORT · GE2026</span>
+        </div>
+
+        <h1 class="headline">
+          รายงานสรุปการเงิน<br>
+          <span class="hl">และหลักฐาน GE6</span>
+        </h1>
+
+        <p class="subtitle">
+          แอล สิริกร นิลกษาปน์ (L BNK48) · งวดบัญชี 01 ก.ค. – 28 พ.ย. 2569
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">รวมยอดเงิน GE6 ที่นับได้</div>
+            <div class="kpi-val">1,022,556.15 บาท</div>
+            <div class="kpi-sub">โดเนท 55 กระดาน · ทบเงินสด · พรีบัตร</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">ยอดเบิกจ่ายฝั่ง GE6 ตามสเตทเมนต์</div>
+            <div class="kpi-val">1,050,518.88 บาท</div>
+            <div class="kpi-sub">ไม่รวมยอดโอนผิดงานรับปริญญา 370.00 บาท</div>
+          </div>
+
+          <div class="kpi-card is-gold">
+            <div class="kpi-label">รวม Tokens ทั้งหมด (ยอดจริง)</div>
+            <div class="kpi-val">29,596.52 Tokens</div>
+            <div class="kpi-sub">ซื้อ 14,429 + ทบ 13,333.52 + กองทุน 1,834</div>
+          </div>
+
+          <div class="kpi-card is-ok">
+            <div class="kpi-label">ยอดคงเหลือสุทธิหลังปิดบัญชี</div>
+            <div class="kpi-val">0.00 บาท</div>
+            <div class="kpi-sub">โอนคืนปิดบัญชีครบถ้วน ณ 28/11/2569</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-anchor">
+        <span class="footer-dot"></span>
+        <span>ltraintodream.vercel.app/report &nbsp;·&nbsp; SisasterTeam</span>
+      </div>
+    </div>
+
+    <aside class="proof-card">
+      <div class="proof-top">
+        <div class="avatar-ring">
+          <img src="/Pics/faviconi.png" alt="แอล BNK48">
+        </div>
+        <div class="proof-title">L · GE2026</div>
+        <div class="proof-badge">อันดับที่ 13 · Undergirls Center</div>
+      </div>
+
+      <div class="proof-divider"></div>
+
+      <ul class="check-list">
+        <li class="check-item">
+          <span class="check-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span>สเตทเมนต์ธนาคาร 5 เดือน (PDF)</span>
+        </li>
+        <li class="check-item">
+          <span class="check-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span>หลักฐานการโหวตครบ 7 รอบ</span>
+        </li>
+        <li class="check-item">
+          <span class="check-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span>หลักฐานโทเค่นและพรีออเดอร์</span>
+        </li>
+        <li class="check-item">
+          <span class="check-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span>Google Drive &amp; Sheet ต้นฉบับ</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

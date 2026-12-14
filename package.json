@@ -1,5 +1,8 @@
 {
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+  "name": "l-train-to-dream",
+  "private": true,
+  "scripts": {
+    "og:render": "node scripts/og/render.mjs",
+    "icons:build": "node scripts/icons/build.mjs"
   }
 }
