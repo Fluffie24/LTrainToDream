@@ -153,6 +153,7 @@ try {
         '--hide-scrollbars',
         '--window-size=1200,720',
         '--force-device-scale-factor=2',
+        '--virtual-time-budget=4000',
         `--user-data-dir=${userDataDir}`,
         `--screenshot=${job.png}`,
         job.url,
